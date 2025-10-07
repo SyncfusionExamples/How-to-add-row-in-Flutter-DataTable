@@ -1,120 +1,39 @@
-# How to add row in Flutter DataTable (SfDataGrid)
+# Flutter DataGrid Add New Row Dynamically
 
-The Syncfusion Flutter DataTable  widget provides the support to perform the CRUD operation at run time. DataGridSource class is listenable. You should call notifyListeners method to refresh the DataGrid whenever the CRUD operation is performed.
 
-The following steps explains how to add a row at run time in Flutter DataTable,
+This repository contains a sample that demonstrates how to add a row at run time in Syncfusion® DataGrid package.
 
-## STEP 1
-Create a data source class by extends DataGridSource for mapping data to the SfDataGrid. Since the notifyListeners method is protected, you have to create new method as public and call the notifyListeners method inside from new method. Also, created method named updateDataGridRows to recreate the DataGridRow collection based on CRUD operation.
 
-```xml
-class EmployeeDataSource extends DataGridSource {
-  EmployeeDataSource({required List<Employee> employees}) {
-    _employees = employees;
-    updateDataGridRows();
-  }
+## Syncfusion® controls:
 
-  List<DataGridRow> dataGridRow = [];
-  late List<Employee> _employees;
-  Color? rowBackgroundColor;
 
-  void updateDataGridRows() {
-    dataGridRow = _employees
-        .map<DataGridRow>((dataGridRow) => DataGridRow(cells: [
-              DataGridCell<int>(columnName: 'id', value: dataGridRow.id),
-              DataGridCell<String>(columnName: 'name', value: dataGridRow.name),
-              DataGridCell<String>(
-                  columnName: 'designation', value: dataGridRow.designation),
-              DataGridCell<int>(
-                  columnName: 'salary', value: dataGridRow.salary),
-            ]))
-        .toList();
-  }
+This project used the following Syncfusion® widget(s):
+* [DataGrid](https://www.syncfusion.com/flutter-widgets/flutter-datagrid)
 
-  @override
-  List<DataGridRow> get rows => dataGridRow;
 
-  @override
-  DataGridRowAdapter buildRow(DataGridRow row) {
-    return DataGridRowAdapter(
-        cells: row.getCells().map<Widget>((e) {
-      return Container(
-        alignment: Alignment.center,
-        padding: EdgeInsets.symmetric(horizontal: 16.0),
-        child: Text(e.value.toString()),
-      );
-    }).toList());
-  }
+## Supported platforms
 
-  void updateDataGridSource() {
-    notifyListeners();
-  }
-}
-```
 
-## STEP 2
-Wrap the SfDataGrid inside the Expanded widget and initialize the SfDataGrid widget with all the required properties. Wrap the Expanded widget inside the column widget.
+Refer to the following link to know about the supported platform - [Platforms](https://help.syncfusion.com/flutter/system-requirements#supported-platforms)
 
-On button pressed callback, new row is added and public method which is added in DataGridSource class and updateDataGridRows method is called.
 
-```xml
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Syncfusion Flutter DataGrid'),
-      ),
-      body: Column(children: [
-        MaterialButton(
-          color: Colors.blue,
-          onPressed: () {
-            employeeDataSource._employees
-                .add(Employee(10015, 'Grimes', 'Developer', 15000));
-            employeeDataSource.updateDataGridRows();
-            employeeDataSource.updateDataGridSource();
-          },
-          child: Text('Add Row'),
-        ),
-        Expanded(
-          child: SfDataGrid(
-            source: employeeDataSource,
-            columnWidthMode: ColumnWidthMode.fill,
-            columns: <GridColumn>[
-             GridColumn(
-                  columnName: 'id',
-                  label: Container(
-                      padding: EdgeInsets.all(16.0),
-                      alignment: Alignment.center,
-                      child: Text(
-                        'ID',
-                      ))),
-             GridColumn(
-                  columnName: 'name',
-                  label: Container(
-                      padding: EdgeInsets.all(8.0),
-                      alignment: Alignment.center,
-                      child: Text('Name'))),
-             GridColumn(
-                  columnName: 'designation',
-                  label: Container(
-                      padding: EdgeInsets.all(8.0),
-                      alignment: Alignment.center,
-                      child: Text(
-                        'Designation',
-                        overflow: TextOverflow.ellipsis,
-                      ))),
-              GridColumn(
-                  columnName: 'salary',
-                  label: Container(
-                      padding: EdgeInsets.all(8.0),
-                      alignment: Alignment.center,
-                      child: Text('Salary'))),
-            ],
-          ),
-        ),
-      ]),
-    );
-  } 
-```
+## Requirements to run the sample
 
-**[View document in Syncfusion Flutter Knowledge base](https://www.syncfusion.com/kb/12517/how-to-add-row-in-flutter-datatable-sfdatagrid)**
+
+Refer to the following link to know about system requirements - [System Requirements](https://help.syncfusion.com/flutter/system-requirements)
+
+
+## How to run the sample
+
+
+1. Clone the sample and open it in preferred IDE.
+2. Run the application.
+
+
+*Note: If you download the sample using the "Download ZIP" option, right-click it, select Properties, and then select Unblock.*
+
+
+## License
+
+
+Syncfusion® has no liability for any damage or consequence that may arise by using or viewing the samples. The samples are for demonstrative purposes, and if you choose to use or access the samples, you agree to not hold Syncfusion® liable, in any form, for any damage that is related to use, for accessing, or viewing the samples. By accessing, viewing, or seeing the samples, you acknowledge and agree Syncfusion®’s samples will not allow you seek injunctive relief in any form for any claim related to the sample. If you do not agree to this, do not view, access, utilize, or otherwise do anything with Syncfusion®’s samples.
